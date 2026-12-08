@@ -12,7 +12,7 @@
     },
     "android": {
       "adaptiveIcon": {
-        "backgroundColor": "#0b1f3a",
+        "backgroundColor": "#ffffff",
         "foregroundImage": "./assets/android-icon-foreground.png",
         "backgroundImage": "./assets/android-icon-background.png",
         "monochromeImage": "./assets/android-icon-monochrome.png"
@@ -26,8 +26,8 @@
       "output": "single",
       "name": "Citizens for Immigration Progress",
       "shortName": "CIP",
-      "themeColor": "#0b1f3a",
-      "backgroundColor": "#0b1f3a"
+      "themeColor": "#0f2b4c",
+      "backgroundColor": "#ffffff"
     },
     "scheme": "ciprogress"
   }

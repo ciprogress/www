@@ -1,195 +1,237 @@
+import { ArchivoNarrow_600SemiBold, ArchivoNarrow_700Bold } from '@expo-google-fonts/archivo-narrow';
+import {
+  SourceSerif4_400Regular,
+  SourceSerif4_400Regular_Italic,
+  SourceSerif4_600SemiBold,
+} from '@expo-google-fonts/source-serif-4';
+import { useFonts } from 'expo-font';
 import { StatusBar } from 'expo-status-bar';
-import { Platform, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
+import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
-import { campaigns, goals, mission } from './src/content';
-
-const colors = {
-  navy: '#0b1f3a',
-  navyDeep: '#071629',
-  ink: '#10223d',
-  body: '#3b4a5f',
-  muted: '#6b7a90',
-  paper: '#f7f5f0',
-  card: '#ffffff',
-  line: '#e4e0d6',
-  accent: '#c8102e',
-  gold: '#e8b04a',
-};
+import { AirmailBand, AirmailEnvelope } from './src/Airmail';
+import { approach, campaigns, footer, goals, hero, letter, name, org, why } from './src/content';
+import { fonts, palette } from './src/theme';
 
 export default function App() {
+  const [loaded] = useFonts({
+    ArchivoNarrow_600SemiBold,
+    ArchivoNarrow_700Bold,
+    SourceSerif4_400Regular,
+    SourceSerif4_400Regular_Italic,
+    SourceSerif4_600SemiBold,
+  });
   const { width } = useWindowDimensions();
-  const wide = width >= 820;
+  const wide = width >= 860;
+  const mid = width >= 600;
+
+  if (!loaded) return <View style={styles.root} />;
 
   return (
     <View style={styles.root}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
       <ScrollView contentContainerStyle={styles.scroll}>
-        <View style={styles.hero}>
-          <View style={[styles.container, styles.heroInner]}>
-            <View style={styles.brandRow}>
-              <View style={styles.mark}>
-                <Text style={styles.markText}>CIP</Text>
-              </View>
-              <Text style={styles.brandName}>Citizens for Immigration Progress</Text>
-            </View>
+        <AirmailBand />
 
-            <View style={styles.badge}>
-              <View style={styles.badgeDot} />
-              <Text style={styles.badgeText}>New website coming soon</Text>
-            </View>
+        <View style={[styles.wrap, styles.header]}>
+          <Image
+            source={require('./assets/logo-lockup.png')}
+            accessibilityLabel={org.name}
+            resizeMode="contain"
+            style={{ width: mid ? 300 : 230, height: (mid ? 300 : 230) / 4.61 }}
+          />
+        </View>
 
-            <Text
-              accessibilityRole="header"
-              style={[styles.heroTitle, { fontSize: wide ? 56 : 36, lineHeight: wide ? 62 : 42 }]}
-            >
-              Americans want immigrants here.{'\n'}
-              <Text style={styles.heroTitleAccent}>It’s our history and our future.</Text>
+        {/* Hero */}
+        <View style={[styles.wrap, styles.hero]}>
+          <Text
+            accessibilityRole="header"
+            style={[styles.heroTitle, { fontSize: wide ? 80 : mid ? 60 : 46, lineHeight: wide ? 82 : mid ? 62 : 47 }]}
+          >
+            {hero.headline.join('\n')}
+          </Text>
+          <Text style={[styles.heroIntro, { fontSize: mid ? 22 : 19, lineHeight: mid ? 34 : 30 }]}>{hero.intro}</Text>
+          <Text style={styles.status}>{hero.status}</Text>
+        </View>
+
+        {/* Campaigns */}
+        <View style={styles.sky}>
+          <View style={[styles.wrap, styles.section]}>
+            <Text accessibilityRole="header" style={styles.h2}>
+              What we’re fighting
             </Text>
-
-            <Text style={[styles.heroLead, { fontSize: wide ? 20 : 17 }]}>
-              Citizens for Immigration Progress (CIP) is a pro-immigration advocacy organization. We act as a
-              coalition, and are concerned with multiple forms of migration advocacy.
-            </Text>
-          </View>
-        </View>
-
-        <View style={[styles.container, styles.section]}>
-          <Text style={styles.eyebrow}>Our goals</Text>
-          <View style={[styles.grid, wide && styles.gridWide]}>
-            {goals.map((goal, i) => (
-              <View key={goal} style={[styles.card, wide && styles.cardWide]}>
-                <Text style={styles.cardNumber}>0{i + 1}</Text>
-                <Text style={styles.cardText}>{goal}</Text>
-              </View>
-            ))}
-          </View>
-        </View>
-
-        <View style={[styles.container, styles.section]}>
-          <Text style={styles.eyebrow}>Why we exist</Text>
-          <View style={wide ? styles.twoCol : undefined}>
-            {mission.map((paragraph) => (
-              <Text key={paragraph.slice(0, 24)} style={[styles.paragraph, wide && styles.paragraphWide]}>
-                {paragraph}
-              </Text>
-            ))}
-          </View>
-        </View>
-
-        <View style={styles.campaignBand}>
-          <View style={[styles.container, styles.section]}>
-            <Text style={[styles.eyebrow, styles.eyebrowLight]}>Current campaigns</Text>
-            <View style={[styles.grid, wide && styles.gridWide]}>
-              {campaigns.map((c) => (
-                <View key={c.title} style={[styles.campaign, wide && styles.cardWide]}>
-                  <Text style={styles.campaignTitle}>{c.title}</Text>
-                  <Text style={styles.campaignText}>{c.detail}</Text>
+            <View>
+              {campaigns.map((c, i) => (
+                <View
+                  key={c.name}
+                  style={[styles.campaign, wide && styles.campaignWide, i > 0 && styles.campaignRule]}
+                >
+                  <View style={wide ? styles.campaignHead : undefined}>
+                    <Text style={styles.campaignName}>{c.name}</Text>
+                    <Text style={styles.campaignScope}>{c.scope}</Text>
+                  </View>
+                  <Text style={[styles.body, wide && styles.campaignBody]}>{c.body}</Text>
                 </View>
               ))}
             </View>
           </View>
         </View>
 
-        <View style={[styles.container, styles.footer]}>
-          <Text style={styles.footerText}>
-            You do not have to be a citizen to join our cause. Our full site is on the way.
+        {/* Why we exist */}
+        <View style={[styles.wrap, styles.section, wide && styles.split]}>
+          <Text accessibilityRole="header" style={[styles.h2, wide && styles.splitHead]}>
+            Why we exist
           </Text>
-          <Text style={styles.footerSmall}>
-            © {new Date().getFullYear()} Citizens for Immigration Progress · ciprogress.org
-          </Text>
+          <View style={wide ? styles.splitBody : undefined}>
+            {why.map((p) => (
+              <Text key={p.slice(0, 20)} style={styles.prose}>
+                {p}
+              </Text>
+            ))}
+            <Text style={styles.h3}>{name.title}</Text>
+            <Text style={styles.prose}>{name.body}</Text>
+          </View>
         </View>
+
+        {/* Goals */}
+        <View style={[styles.wrap, styles.sectionTight]}>
+          <Text accessibilityRole="header" style={styles.h2}>
+            What we’re working toward
+          </Text>
+          <View style={styles.goals}>
+            {goals.map((g) => (
+              <View key={g} style={styles.goal}>
+                <View style={styles.goalMark} />
+                <Text style={[styles.goalText, { fontSize: mid ? 26 : 21, lineHeight: mid ? 36 : 30 }]}>{g}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* Approach */}
+        <View style={[styles.wrap, styles.section]}>
+          <Text accessibilityRole="header" style={styles.h2}>
+            How we’ll get there
+          </Text>
+          <View style={[styles.approach, wide && styles.approachWide]}>
+            {approach.map((a) => (
+              <View key={a.title} style={wide ? styles.approachCol : styles.approachItem}>
+                <Text style={styles.h3}>{a.title}</Text>
+                <Text style={styles.body}>{a.body}</Text>
+              </View>
+            ))}
+          </View>
+        </View>
+
+        {/* Letter */}
+        <View style={styles.sky}>
+          <View style={[styles.wrap, styles.section]}>
+            <Text accessibilityRole="header" style={styles.h2}>
+              {letter.title}
+            </Text>
+            <Text style={[styles.body, styles.letterNote]}>{letter.note}</Text>
+
+            <AirmailEnvelope style={styles.envelope}>
+              <View style={[styles.letter, { padding: mid ? 52 : 24 }]}>
+                <Text style={styles.letterText}>{letter.salutation}</Text>
+                {letter.paragraphs.map((p) => (
+                  <Text key={p.slice(0, 20)} style={styles.letterText}>
+                    {p}
+                  </Text>
+                ))}
+                <View style={styles.demands}>
+                  {letter.demands.map((d, i) => (
+                    <View key={d.slice(0, 20)} style={styles.demand}>
+                      <Text style={styles.demandNum}>{i + 1}.</Text>
+                      <Text style={[styles.letterText, styles.demandText]}>{d}</Text>
+                    </View>
+                  ))}
+                </View>
+                {letter.closing.map((p) => (
+                  <Text key={p.slice(0, 20)} style={styles.letterText}>
+                    {p}
+                  </Text>
+                ))}
+                <Text style={[styles.letterText, styles.signoff]}>Sincerely,</Text>
+                <Text style={styles.signature}>{letter.signature}</Text>
+              </View>
+            </AirmailEnvelope>
+          </View>
+        </View>
+
+        {/* Footer */}
+        <View style={styles.footer}>
+          <View style={[styles.wrap, styles.footerInner]}>
+            <Text style={[styles.footerLine, { fontSize: mid ? 40 : 30, lineHeight: mid ? 44 : 34 }]}>
+              {footer.line}
+            </Text>
+            <Text style={styles.footerMeta}>
+              © {new Date().getFullYear()} {org.name}
+            </Text>
+            <Text style={styles.footerMeta}>{org.domain}</Text>
+          </View>
+        </View>
+        <AirmailBand />
       </ScrollView>
     </View>
   );
 }
 
-const serif = Platform.select({
-  web: 'Georgia, "Times New Roman", serif',
-  ios: 'Georgia',
-  default: 'serif',
-});
-
 const styles = StyleSheet.create({
-  root: { flex: 1, backgroundColor: colors.paper },
+  root: { flex: 1, backgroundColor: palette.paper },
   scroll: { flexGrow: 1 },
-  container: { width: '100%', maxWidth: 1080, alignSelf: 'center', paddingHorizontal: 24 },
+  wrap: { width: '100%', maxWidth: 1120, alignSelf: 'center', paddingHorizontal: 24 },
 
-  hero: { backgroundColor: colors.navy, paddingTop: 28, paddingBottom: 72 },
-  heroInner: { gap: 28 },
-  brandRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  mark: {
-    width: 44,
-    height: 44,
-    borderRadius: 10,
-    backgroundColor: colors.accent,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  markText: { color: '#fff', fontWeight: '800', fontSize: 15, letterSpacing: 1 },
-  brandName: { color: '#fff', fontWeight: '700', fontSize: 17, flexShrink: 1 },
-  badge: {
-    marginTop: 36,
-    alignSelf: 'flex-start',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 8,
-    borderWidth: 1,
-    borderColor: 'rgba(232,176,74,0.45)',
-    backgroundColor: 'rgba(232,176,74,0.12)',
-    paddingVertical: 6,
-    paddingHorizontal: 12,
-    borderRadius: 999,
-  },
-  badgeDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: colors.gold },
-  badgeText: { color: colors.gold, fontSize: 13, fontWeight: '600' },
-  heroTitle: { color: '#fff', fontFamily: serif, fontWeight: '700', maxWidth: 860 },
-  heroTitleAccent: { color: colors.gold },
-  heroLead: { color: '#c9d3e1', lineHeight: 30, maxWidth: 680 },
+  header: { paddingTop: 24, paddingBottom: 4 },
 
-  section: { paddingVertical: 56 },
-  eyebrow: {
-    color: colors.accent,
-    fontWeight: '700',
-    fontSize: 13,
-    letterSpacing: 1.6,
-    textTransform: 'uppercase',
-    marginBottom: 20,
-  },
-  eyebrowLight: { color: colors.gold },
+  hero: { paddingTop: 48, paddingBottom: 88 },
+  heroTitle: { fontFamily: fonts.placard, color: palette.ink, letterSpacing: -1 },
+  heroIntro: { fontFamily: fonts.serif, color: palette.graphite, marginTop: 32, maxWidth: 640 },
+  status: { fontFamily: fonts.serifItalic, fontSize: 17, color: palette.greenText, marginTop: 24 },
 
-  grid: { gap: 16 },
-  gridWide: { flexDirection: 'row' },
-  card: {
-    backgroundColor: colors.card,
-    borderWidth: 1,
-    borderColor: colors.line,
-    borderRadius: 14,
-    padding: 24,
-    gap: 12,
-  },
-  cardWide: { flex: 1 },
-  cardNumber: { color: colors.accent, fontFamily: serif, fontSize: 28, fontWeight: '700' },
-  cardText: { color: colors.ink, fontSize: 17, lineHeight: 26, fontWeight: '600' },
+  sky: { backgroundColor: palette.sky },
+  section: { paddingVertical: 72 },
+  sectionTight: { paddingTop: 8, paddingBottom: 24 },
 
-  twoCol: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 40 },
-  paragraph: { color: colors.body, fontSize: 17, lineHeight: 28, marginBottom: 18 },
-  paragraphWide: { width: '47%' },
+  h2: { fontFamily: fonts.placard, fontSize: 38, lineHeight: 42, color: palette.ink, marginBottom: 28 },
+  h3: { fontFamily: fonts.placardMedium, fontSize: 23, lineHeight: 28, color: palette.ink, marginBottom: 8, marginTop: 8 },
+  body: { fontFamily: fonts.serif, fontSize: 18, lineHeight: 29, color: palette.graphite, maxWidth: 640 },
+  prose: { fontFamily: fonts.serif, fontSize: 19, lineHeight: 32, color: palette.graphite, marginBottom: 20, maxWidth: 660 },
 
-  campaignBand: { backgroundColor: colors.navyDeep },
-  campaign: {
-    borderWidth: 1,
-    borderColor: 'rgba(255,255,255,0.12)',
-    backgroundColor: 'rgba(255,255,255,0.04)',
-    borderRadius: 14,
-    padding: 24,
-    gap: 10,
-    borderTopWidth: 4,
-    borderTopColor: colors.accent,
-  },
-  campaignTitle: { color: '#fff', fontFamily: serif, fontSize: 22, fontWeight: '700' },
-  campaignText: { color: '#b8c4d6', fontSize: 16, lineHeight: 24 },
+  campaign: { paddingVertical: 26, gap: 10 },
+  campaignWide: { flexDirection: 'row', gap: 40 },
+  campaignRule: { borderTopWidth: 1, borderTopColor: palette.rule },
+  campaignHead: { width: 330 },
+  campaignName: { fontFamily: fonts.placard, fontSize: 32, lineHeight: 36, color: palette.greenText },
+  campaignScope: { fontFamily: fonts.serifItalic, fontSize: 17, color: palette.graphite, marginTop: 4 },
+  campaignBody: { flex: 1, paddingTop: 4 },
 
-  footer: { paddingVertical: 40, gap: 8 },
-  footerText: { color: colors.ink, fontSize: 16, fontWeight: '600' },
-  footerSmall: { color: colors.muted, fontSize: 13 },
+  split: { flexDirection: 'row', gap: 40 },
+  splitHead: { width: 330 },
+  splitBody: { flex: 1 },
+
+  goals: { gap: 22 },
+  goal: { flexDirection: 'row', gap: 18, alignItems: 'flex-start' },
+  goalMark: { width: 12, height: 12, backgroundColor: palette.orange, marginTop: 13 },
+  goalText: { flex: 1, fontFamily: fonts.serifBold, color: palette.ink, maxWidth: 820 },
+
+  approach: { gap: 28 },
+  approachWide: { flexDirection: 'row', gap: 48 },
+  approachCol: { flex: 1 },
+  approachItem: {},
+
+  letterNote: { marginTop: -12, marginBottom: 36 },
+  envelope: { maxWidth: 800, width: '100%', shadowColor: '#14213d', shadowOpacity: 0.08, shadowRadius: 24, shadowOffset: { width: 0, height: 10 } },
+  letter: { gap: 18 },
+  letterText: { fontFamily: fonts.serif, fontSize: 18, lineHeight: 30, color: palette.ink },
+  demands: { gap: 14, paddingLeft: 4 },
+  demand: { flexDirection: 'row', gap: 14 },
+  demandNum: { fontFamily: fonts.serifBold, fontSize: 18, lineHeight: 30, color: palette.orange, width: 22 },
+  demandText: { flex: 1 },
+  signoff: { marginTop: 10 },
+  signature: { fontFamily: fonts.placard, fontSize: 26, color: palette.ink, marginTop: -8 },
+
+  footer: { backgroundColor: palette.ink },
+  footerInner: { paddingVertical: 64, gap: 10 },
+  footerLine: { fontFamily: fonts.placard, color: palette.paper, maxWidth: 760, marginBottom: 18 },
+  footerMeta: { fontFamily: fonts.serif, fontSize: 15, color: '#b9c4d8' },
 });
