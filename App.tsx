@@ -9,7 +9,8 @@ import { StatusBar } from 'expo-status-bar';
 import { Image, ScrollView, StyleSheet, Text, useWindowDimensions, View } from 'react-native';
 
 import { AirmailBand, AirmailEnvelope } from './src/Airmail';
-import { approach, campaigns, footer, goals, hero, letter, name, org, why } from './src/content';
+import { approach, campaigns, footer, goals, hero, join, letter, links, name, org, why } from './src/content';
+import { ButtonLink, TextLink } from './src/Link';
 import { fonts, palette } from './src/theme';
 
 export default function App() {
@@ -50,6 +51,9 @@ export default function App() {
             {hero.headline.join('\n')}
           </Text>
           <Text style={[styles.heroIntro, { fontSize: mid ? 22 : 19, lineHeight: mid ? 34 : 30 }]}>{hero.intro}</Text>
+          <ButtonLink href={links.discord} style={styles.button} textStyle={styles.buttonText}>
+            {join.button}
+          </ButtonLink>
           <Text style={styles.status}>{hero.status}</Text>
         </View>
 
@@ -68,6 +72,11 @@ export default function App() {
                   <View style={wide ? styles.campaignHead : undefined}>
                     <Text style={styles.campaignName}>{c.name}</Text>
                     <Text style={styles.campaignScope}>{c.scope}</Text>
+                    {'link' in c && c.link ? (
+                      <TextLink href={c.link.href} style={styles.campaignLink}>
+                        {c.link.label}
+                      </TextLink>
+                    ) : null}
                   </View>
                   <Text style={[styles.body, wide && styles.campaignBody]}>{c.body}</Text>
                 </View>
@@ -158,6 +167,19 @@ export default function App() {
           </View>
         </View>
 
+        {/* Join */}
+        <View style={[styles.wrap, styles.section, wide && styles.split]}>
+          <Text accessibilityRole="header" style={[styles.h2, wide && styles.splitHead]}>
+            {join.title}
+          </Text>
+          <View style={wide ? styles.splitBody : undefined}>
+            <Text style={styles.prose}>{join.body}</Text>
+            <ButtonLink href={links.discord} style={styles.button} textStyle={styles.buttonText}>
+              {join.button}
+            </ButtonLink>
+          </View>
+        </View>
+
         {/* Footer */}
         <View style={styles.footer}>
           <View style={[styles.wrap, styles.footerInner]}>
@@ -167,7 +189,14 @@ export default function App() {
             <Text style={styles.footerMeta}>
               © {new Date().getFullYear()} {org.name}
             </Text>
-            <Text style={styles.footerMeta}>{org.domain}</Text>
+            <View style={styles.footerLinks}>
+              <TextLink href={links.discord} style={styles.footerLink}>
+                Discord
+              </TextLink>
+              <TextLink href={links.endTheTravelBan} style={styles.footerLink}>
+                endthetravelban.org
+              </TextLink>
+            </View>
           </View>
         </View>
         <AirmailBand />
@@ -203,6 +232,23 @@ const styles = StyleSheet.create({
   campaignHead: { width: 330 },
   campaignName: { fontFamily: fonts.placard, fontSize: 32, lineHeight: 36, color: palette.greenText },
   campaignScope: { fontFamily: fonts.serifItalic, fontSize: 17, color: palette.graphite, marginTop: 4 },
+  campaignLink: {
+    fontFamily: fonts.serif,
+    fontSize: 16,
+    color: palette.ink,
+    textDecorationLine: 'underline',
+    marginTop: 6,
+    alignSelf: 'flex-start',
+  },
+  button: {
+    alignSelf: 'flex-start',
+    backgroundColor: palette.ink,
+    borderRadius: 4,
+    paddingVertical: 14,
+    paddingHorizontal: 22,
+    marginTop: 28,
+  },
+  buttonText: { fontFamily: fonts.placard, fontSize: 19, color: palette.paper, letterSpacing: 0.3 },
   campaignBody: { flex: 1, paddingTop: 4 },
 
   split: { flexDirection: 'row', gap: 40 },
@@ -233,5 +279,7 @@ const styles = StyleSheet.create({
   footer: { backgroundColor: palette.ink },
   footerInner: { paddingVertical: 64, gap: 10 },
   footerLine: { fontFamily: fonts.placard, color: palette.paper, maxWidth: 760, marginBottom: 18 },
+  footerLinks: { flexDirection: 'row', gap: 24, marginTop: 8 },
+  footerLink: { fontFamily: fonts.serif, fontSize: 15, color: palette.paper, textDecorationLine: 'underline' },
   footerMeta: { fontFamily: fonts.serif, fontSize: 15, color: '#b9c4d8' },
 });
