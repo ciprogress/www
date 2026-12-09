@@ -7,6 +7,17 @@ export const org = {
   domain: 'ciprogress.org',
 };
 
+export const links = {
+  discord: 'https://discord.gg/NF9VXD7QYC',
+  endTheTravelBan: 'https://endthetravelban.org',
+};
+
+export const join = {
+  title: 'Join us on Discord',
+  body: 'Our Discord is where families, organizers and allies meet, share updates and plan what comes next.',
+  button: 'Join our Discord',
+};
+
 export const hero = {
   headline: ['Americans want immigrants here.', 'It’s our history and our future.'],
   intro:
@@ -18,6 +29,7 @@ export const campaigns = [
   {
     name: 'End the Travel Ban',
     scope: '39-country visa ban',
+    link: { label: 'endthetravelban.org', href: 'https://endthetravelban.org' },
     body: 'In 2025, Proclamations 10949 and 10998 restricted immigration from 39 countries. Until January 1, 2026, the spouses, children and parents of U.S. citizens were exempt. That exemption is gone.',
   },
   {
